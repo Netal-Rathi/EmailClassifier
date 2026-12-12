@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Inbox Triage</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+
+  <!-- ── Header ─────────────────────────────────────────────── -->
+  <header class="header">
+    <div class="header-left">
+      <div class="logo">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+          <path d="M20 4H4C2.9 4 2 4.9 2 6v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2z" fill="#14b8a6" fill-opacity="0.2" stroke="#14b8a6" stroke-width="1.5"/>
+          <path d="M2 8l10 6 10-6" stroke="#14b8a6" stroke-width="1.5" stroke-linecap="round"/>
+          <circle cx="18" cy="16" r="4.5" fill="#0f172a" stroke="#14b8a6" stroke-width="1.5"/>
+          <path d="M16.5 16l1 1 2-2" stroke="#14b8a6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="header-title">
+        <span class="title-main">Inbox Triage</span>
+        <span class="title-sub">Locally Powered · Private</span>
+      </div>
+    </div>
+    <button id="scanBtn" class="scan-btn">
+      <svg id="scanIcon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+        <polyline points="23 4 23 10 17 10"/>
+        <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>
+      </svg>
+      Scan
+    </button>
+  </header>
+
+  <!-- ── Toggle ─────────────────────────────────────────────── -->
+  <div class="toggle-bar">
+    <span class="toggle-label" id="toggleLabelLeft">Important Only</span>
+    <label class="toggle-switch" for="viewToggle" title="Switch between Important Only and All Emails">
+      <input type="checkbox" id="viewToggle" />
+      <span class="toggle-track">
+        <span class="toggle-thumb"></span>
+      </span>
+    </label>
+    <span class="toggle-label toggle-label-right" id="toggleLabelRight">All Emails</span>
+  </div>
+
+  <!-- ── Status bar ──────────────────────────────────────────── -->
+  <div id="statusBar" class="status-bar status-idle">
+    <span id="statusText">Click Scan to analyse your inbox</span>
+    <span id="countBadge" class="count-badge hidden"></span>
+  </div>
+
+  <!-- ── Email list ──────────────────────────────────────────── -->
+  <div id="emailList" class="email-list">
+    <!-- Populated by popup.js -->
+    <div class="empty-state" id="emptyState">
+      <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#334155" stroke-width="1.2">
+        <rect x="2" y="4" width="20" height="16" rx="2"/>
+        <path d="M2 8l10 6 10-6"/>
+      </svg>
+      <p>No emails to show yet.</p>
+      <p class="empty-hint">Click <strong>Scan</strong> to analyse your inbox.</p>
+    </div>
+  </div>
+
+  <!-- ── Footer ─────────────────────────────────────────────── -->
+  <footer class="footer">
+    <span id="learnedCount" class="learned-count">0 patterns learned</span>
+    <button id="resetBtn" class="reset-btn" title="Clear all learned patterns">Reset</button>
+  </footer>
+
+  <script src="popup.js"></script>
+</body>
+</html>
